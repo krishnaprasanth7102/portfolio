@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
+import ArtGallery from "./components/ArtGallery";
 
 const reveal = {
   hidden: { opacity: 0, y: 28 },
@@ -26,15 +27,6 @@ const skillGroups = {
   digital: ["Next.js", "React", "JavaScript", "UI Design", "Responsive Design", "Creative Frontend"],
   strengths: ["Visual Storytelling", "Mentoring", "Creative Direction", "Collaboration"],
 };
-
-const featuredWork = [
-  { title: "Billboard Vessel", category: "3D visualization", image: "billboard.png" },
-  { title: "Skyline Study", category: "Environment art", image: "skyscaapper.png" },
-  { title: "Nocturnal Axis", category: "Concept framing", image: "Screenshot 2026-05-18 222026.png" },
-  { title: "Urban Echo", category: "Lighting pass", image: "Screenshot 2026-05-18 222045.png" },
-  { title: "Shadow Corridor", category: "Atmospheric scene", image: "Screenshot 2026-05-18 222102.png" },
-  { title: "Silent Signal", category: "Sci-fi concept", image: "Screenshot 2026-05-18 222221.png" },
-];
 
 const experiences = [
   {
@@ -326,37 +318,11 @@ function WorkSection() {
             </h2>
           </div>
           <p className="max-w-xl text-base leading-7 text-[#dfeaf7]/75">
-            Each piece emphasizes atmosphere, form, and presentation — the same qualities that matter in standout game and creative roles.
+            3D environment project created in Blender.
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {featuredWork.map((item, index) => (
-            <motion.article
-              key={item.title}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={reveal}
-              transition={{ delay: index * 0.08 }}
-              className="group overflow-hidden rounded-[2rem] border border-white/10 bg-[#0f1a26]"
-            >
-              <div className="relative h-[360px] overflow-hidden">
-                <Image
-                  fill
-                  src={encodeURI(`/art/${item.image}`)}
-                  alt={item.title}
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                  sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-                />
-              </div>
-              <div className="space-y-3 p-6">
-                <p className="text-[0.68rem] uppercase tracking-[0.28em] text-[#dfeaf7]/55">{item.category}</p>
-                <h3 className="text-2xl font-semibold text-white">{item.title}</h3>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+        <ArtGallery />
       </div>
     </section>
   );
