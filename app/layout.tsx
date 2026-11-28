@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "../index.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Krishna Prasanth S | 3D Artist & Creative Designer",
+  title: "Krishna Prasanth S | Creative Technologist & 3D Artist",
   description:
-    "Recruiter-focused portfolio for a 3D artist, Blender designer, and creative technologist with a strong visual storytelling portfolio.",
+    "Portfolio of Krishna Prasanth S — Creative Technologist, Technical Artist, 3D Artist, Environment Artist, Game Developer & Project Coordinator from Thiruvananthapuram, Kerala.",
+  keywords: [
+    "Krishna Prasanth S",
+    "3D Artist",
+    "Technical Artist",
+    "Blender",
+    "Unity",
+    "Game Developer",
+    "AR Foundation",
+    "Creative Technologist",
+    "Environment Artist",
+    "Portfolio",
+  ],
+  openGraph: {
+    title: "Krishna Prasanth S | Creative Technologist & 3D Artist",
+    description:
+      "I love turning ideas into experiences — combining art, technology, creativity, and people.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -24,11 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-[#0b0509] text-[#fff4f6]">{children}</body>
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full bg-[#0a0a0a] text-white">{children}</body>
     </html>
   );
 }
