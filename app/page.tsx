@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
+import UnityProjectsSection from "@/components/UnityProjectsSection";
 import GallerySection from "@/components/GallerySection";
 import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
@@ -15,6 +16,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <AboutSection />
+        <UnityProjectsSection />
         <GallerySection />
         <ProjectsSection />
         <SkillsSection />

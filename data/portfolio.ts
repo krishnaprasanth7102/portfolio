@@ -43,6 +43,8 @@ export interface ProjectItem {
   githubUrl: string;
   highlights: string[];
   accent: string;
+  image?: string;
+  demoUrl?: string;
 }
 
 export interface ExperienceItem {
@@ -83,14 +85,7 @@ export const PROFILE = {
   avatarPhoto: "/profile.jpg",
   philosophy:
     "I love turning ideas into experiences — combining art, technology, creativity, and people.",
-  identities: [
-    "Creative Technologist",
-    "Technical Artist",
-    "3D Artist",
-    "Environment Artist",
-    "Game Developer",
-    "Project Coordinator",
-  ],
+  identities: [],
   aboutHeading: "Hey, I'm Krishna!",
   aboutDescription: [
     "I'm a multidisciplinary creative technologist interested in building interactive experiences through 3D art, game development, web technologies, and creative problem-solving.",
@@ -542,18 +537,78 @@ export const PROJECTS: ProjectItem[] = [
     category: "Unity / Augmented Reality",
     status: "Completed",
     summary:
-      "Developed an AR application using Unity and C#, implementing image tracking to detect target images and display a virtual Charizard character in a real-world environment.",
+      "Interactive mobile AR application developed using Unity 6, C#, and AR Foundation. Uses real-time camera image tracking to detect target markers and anchor a fully animated 3D Charizard with dynamic flight animations in physical space.",
     details:
-      "Built using Unity Engine, C#, and AR Foundation to recognize physical target markers via camera input and anchor an interactive 3D Charizard model cleanly into real-world space.",
-    technologies: ["Unity", "C#", "AR Foundation", "Image Tracking", "3D Asset Integration"],
+      "Built with Unity Engine 6, C#, and AR Foundation to recognize target markers via camera stream and anchor an interactive 3D Charizard model with touch interactions and Animator state transitions.",
+    technologies: ["Unity 6", "C#", "AR Foundation", "Image Tracking", "XR Origin", "3D Rigging"],
     repoName: "CharizardAR",
     githubUrl: "https://github.com/krishnaprasanth7102/CharizardAR",
     highlights: [
-      "Target image detection & spatial anchor placement",
-      "Real-time 3D character rendering in physical space",
-      "C# behavior scripting and Unity asset pipeline integration",
+      "Target image tracking & spatial anchor placement in physical space",
+      "Animator state machine controlling Entry, Hover, and Jump states",
+      "Optimized mobile AR rendering pipeline and touch interactions",
     ],
     accent: "#ff9248",
+    image: "/projects/charizard-ar.jpg",
+  },
+  {
+    id: "haunted-house",
+    name: "Haunted House: 3D Stealth Game",
+    category: "Unity / 3D Game Dev",
+    status: "Completed",
+    summary:
+      "Atmospheric isometric 3D stealth thriller game crafted in Unity 6. Players sneak through an eerie mansion, evading gargoyle sentries with dynamic field-of-view alert cones, interactive trigger zones, and spatial audio.",
+    details:
+      "Engineered in Unity 6 featuring custom stealth mechanics, enemy vision cone meshes, trigger volumes, UI fader canvas transitions, and modular gothic environment level architecture.",
+    technologies: ["Unity 6", "C#", "Stealth AI", "Vision Cone FOV", "Post-Processing", "Spatial Audio"],
+    repoName: "3DStealthGame",
+    githubUrl: "https://github.com/krishnaprasanth7102/3DStealthGame",
+    highlights: [
+      "Dynamic field-of-view (FOV) alert cones & sentry line-of-sight detection",
+      "Full mansion level design with trigger zones, colliders & escape conditions",
+      "Candlelit point lighting, atmospheric fog, and 3D spatial sound cues",
+    ],
+    accent: "#cc0000",
+    image: "/projects/haunted-house-2.jpg",
+  },
+  {
+    id: "car-scene",
+    name: "Car Scene: Physics Vehicle Prototype",
+    category: "Unity / Physics Simulation",
+    status: "Completed",
+    summary:
+      "3D physics-based vehicle simulation and driving prototype built with Unity 6. Features realistic vehicle acceleration, steering physics with Rigidbody dynamics, obstacle evasion, and responsive controls.",
+    details:
+      "Custom C# PlayerController handling real-time movement vectors, speed tuning, and turn acceleration against a modular obstacle course and panoramic mountain skybox.",
+    technologies: ["Unity 6", "C#", "Rigidbody Physics", "New Input System", "Obstacle Course"],
+    repoName: "Prototype-1",
+    githubUrl: "https://github.com/krishnaprasanth7102/Prototype-1",
+    highlights: [
+      "Rigidbody-based vehicle physics with mass, friction, and torque control",
+      "Configurable player controller script tuning speed (12.98) and turn rates",
+      "Modular roadway scene design with obstacle collisions and mountain skybox",
+    ],
+    accent: "#22d3ee",
+    image: "/projects/car-scene.jpg",
+  },
+  {
+    id: "portfolio-project",
+    name: "Portfolio 3D Project",
+    category: "Next.js / Creative Web",
+    status: "Active / Evolving",
+    summary:
+      "Modern interactive developer portfolio engineered with Next.js, React, Tailwind CSS, and TypeScript. Highlights 3D artwork, live GitHub repositories, interactive Unity builds, and responsive dark aesthetics.",
+    details:
+      "Custom multi-section interactive architecture with live GitHub synchronization, dynamic filtering, lightbox inspection modals, and optimized performance.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GitHub API"],
+    repoName: "portfolio",
+    githubUrl: "https://github.com/krishnaprasanth7102/portfolio",
+    highlights: [
+      "Live GitHub repository synchronization with responsive filter and search",
+      "Dedicated interactive Unity showcase with gameplay inspection modals",
+      "Fast server-side rendering and polished black/red/white design system",
+    ],
+    accent: "#cc0000",
   },
   {
     id: "gamesmith",
@@ -561,15 +616,15 @@ export const PROJECTS: ProjectItem[] = [
     category: "AI / Game Development / Web Platform",
     status: "Completed",
     summary:
-      "Developed an AI-powered game development platform integrating intelligent development tools, a digital asset marketplace, and collaborative project management.",
+      "AI-powered game development platform integrating intelligent development workflows, a 3D asset marketplace, and collaborative team project management.",
     details:
-      "A full-stack web platform combining creative game production workflows, asset discovery, AI-assisted tooling, and team coordination in a unified workspace.",
+      "Full-stack creative web platform combining game production workflows, asset discovery, AI-assisted tooling, and team coordination in a unified dashboard.",
     technologies: ["Next.js", "React", "Firebase", "AI Technologies", "Web Architecture"],
     repoName: "gamesmith",
     githubUrl: "https://github.com/krishnaprasanth7102/gamesmith",
     highlights: [
       "Intelligent AI-assisted game development workflow tools",
-      "Integrated digital asset marketplace experience",
+      "Integrated digital asset marketplace for creators",
       "Collaborative project management powered by Firebase & Next.js",
     ],
     accent: "#73f0ff",
@@ -577,21 +632,59 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "luck-ex",
     name: "Lock Extension (Luck-Ex)",
-    category: "Browser Extension / Web Development",
+    category: "Browser Extension / Productivity",
     status: "Completed",
     summary:
-      "Created a browser productivity extension to manage website access and reduce digital distractions.",
+      "Productivity browser extension crafted to curb digital distractions through customizable website access controls and focus timer sessions.",
     details:
-      "Lightweight browser extension crafted with JavaScript and extension APIs to help users stay focused by controlling distracting website access.",
-    technologies: ["JavaScript", "Browser Extension APIs", "HTML/CSS"],
+      "Lightweight Chrome extension built with JavaScript and extension APIs to help developers and students maintain focus by restricting distracting URLs.",
+    technologies: ["JavaScript", "Chrome Extension APIs", "HTML/CSS", "State Persistence"],
     repoName: "Luck-Ex",
     githubUrl: "https://github.com/krishnaprasanth7102/Luck-Ex",
     highlights: [
-      "Rule-based website access control to curb distractions",
-      "Clean popup UX with fast browser-level state persistence",
-      "Lightweight client-side execution with zero bloat",
+      "Rule-based website access control to curb digital distractions",
+      "Clean popup UI with lightweight browser state persistence",
+      "Zero background bloat and instantaneous client-side execution",
     ],
     accent: "#c084fc",
+  },
+  {
+    id: "brain-rot-translator",
+    name: "Brain Rot Translator",
+    category: "Web Application / NLP Tool",
+    status: "Completed",
+    summary:
+      "Viral web utility and translation tool that converts plain English sentences into modern internet slang and Gen-Z brainrot dialect with instant clipboard copying.",
+    details:
+      "Interactive single-page application built with modern web tooling featuring real-time translation mappings, dynamic dictionary expansions, and responsive UI.",
+    technologies: ["TypeScript", "React", "Tailwind CSS", "Text Processing", "Web APIs"],
+    repoName: "brain-rot-translator",
+    githubUrl: "https://github.com/krishnaprasanth7102/brain-rot-translator",
+    highlights: [
+      "Real-time text parser and slang lexicon dictionary mapping",
+      "Instant translation with one-click clipboard copy utility",
+      "Clean modern UI optimized for rapid mobile and desktop interaction",
+    ],
+    accent: "#f43f5e",
+  },
+  {
+    id: "friexy",
+    name: "Friexy",
+    category: "Web Platform / Social App",
+    status: "Active / Evolving",
+    summary:
+      "Social connectivity and interactive networking web platform designed with modern UI components, real-time activity feeds, and sleek user experience.",
+    details:
+      "Full-stack web application designed for social interaction, community building, and seamless modern web communication.",
+    technologies: ["React", "TypeScript", "Node.js", "Tailwind CSS", "RESTful APIs"],
+    repoName: "Friexy",
+    githubUrl: "https://github.com/krishnaprasanth7102/Friexy",
+    highlights: [
+      "Interactive social UI components and responsive layout",
+      "Modern user experience with real-time profile and feed interactions",
+      "Modular scalable frontend architecture with clean state management",
+    ],
+    accent: "#a855f7",
   },
 ];
 

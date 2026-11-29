@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
-  { label: "Gallery", href: "#gallery" },
+  { label: "Unity Games", href: "#unity-projects" },
+  { label: "3D Art", href: "#gallery" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
@@ -55,7 +55,9 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href={`mailto:${PROFILE.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${PROFILE.email}&su=Project%20Inquiry%20-%20Hire%20Krishna`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="ml-2 px-4 py-1.5 bg-[#cc0000] hover:bg-[#e53e3e] text-white text-sm font-semibold rounded transition-colors duration-200"
           >
             Hire Me
@@ -88,7 +90,9 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href={`mailto:${PROFILE.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${PROFILE.email}&su=Project%20Inquiry%20-%20Hire%20Krishna`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-2 px-4 py-2 bg-[#cc0000] hover:bg-[#e53e3e] text-white text-sm font-semibold rounded text-center transition-colors"
             onClick={() => setMenuOpen(false)}
           >

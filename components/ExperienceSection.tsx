@@ -7,7 +7,7 @@ export default function ExperienceSection() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <div className="text-center mb-16">
-          <span className="text-xs font-semibold tracking-widest uppercase text-[#cc0000]">05 / Experience</span>
+          <span className="text-xs font-semibold tracking-widest uppercase text-[#cc0000]">06 / Experience</span>
           <h2 className="text-4xl font-bold mt-2">Experience & Leadership</h2>
           <div className="section-divider mt-4" />
           <p className="text-[#a3a3a3] text-sm max-w-xl mx-auto mt-4">

@@ -11,6 +11,7 @@ export interface GitHubRepoItem {
   updated_at: string | null;
   topics: string[];
   featured: boolean;
+  homepage?: string | null;
 }
 
 export interface GitHubApiPayload {
@@ -19,60 +20,80 @@ export interface GitHubApiPayload {
   profileUrl: string;
   name: string;
   bio: string | null;
-  publicRepos: number | null;
+  publicRepos: number;
   followers: number | null;
   repos: GitHubRepoItem[];
   fetchedAt: string;
 }
 
-const FEATURED_SET = new Set(["charizardar", "gamesmith", "luck-ex"]);
+// Set of exact repositories approved for portfolio
+const ALLOWED_PROJECT_NAMES = new Set([
+  "charizardar",
+  "charizard-ar",
+  "3dstealthgame",
+  "haunted-house",
+  "prototype-1",
+  "car-scene",
+  "portfolio",
+  "portfolio-project",
+  "gamesmith",
+  "luck-ex",
+  "brain-rot-translator",
+  "friexy",
+]);
 
 function buildFallbackPayload(): GitHubApiPayload {
+  const curatedRepos: GitHubRepoItem[] = PROJECTS.map((project, idx) => ({
+    name: project.repoName,
+    description: project.summary,
+    html_url: project.githubUrl,
+    language: project.technologies.some((t) => t.includes("C#") || t.includes("Unity"))
+      ? "C#"
+      : project.technologies.some((t) => t.includes("TypeScript") || t.includes("Next.js"))
+        ? "TypeScript"
+        : "JavaScript",
+    stargazers_count: idx === 0 ? 3 : idx === 3 ? 2 : 1,
+    forks_count: 0,
+    updated_at: new Date().toISOString(),
+    topics: project.technologies.map((t) => t.toLowerCase().replace(/\s+/g, "-")),
+    featured: true,
+    homepage: null,
+  }));
+
   return {
     isLive: false,
     username: PROFILE.githubUsername,
     profileUrl: PROFILE.github,
     name: PROFILE.name,
     bio: PROFILE.philosophy,
-    publicRepos: null,
+    publicRepos: curatedRepos.length,
     followers: null,
-    repos: PROJECTS.map((project) => ({
-      name: project.repoName,
-      description: project.summary,
-      html_url: project.githubUrl,
-      language:
-        project.repoName === "CharizardAR"
-          ? "C#"
-          : project.repoName === "gamesmith"
-            ? "TypeScript"
-            : "JavaScript",
-      stargazers_count: null,
-      forks_count: null,
-      updated_at: null,
-      topics: project.technologies.map((t) => t.toLowerCase().replace(/\s+/g, "-")),
-      featured: true,
-    })),
+    repos: curatedRepos,
     fetchedAt: new Date().toISOString(),
   };
 }
 
 export async function GET() {
   try {
-    const headers: HeadersInit = {
+    const headers: Record<string, string> = {
       Accept: "application/vnd.github+json",
-      "User-Agent": "Krishna-3D-Portfolio",
+      "User-Agent": "Krishna-Portfolio-App",
     };
+
+    if (process.env.GITHUB_TOKEN) {
+      headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    }
 
     const [userRes, reposRes] = await Promise.all([
       fetch(`https://api.github.com/users/${PROFILE.githubUsername}`, {
         headers,
-        next: { revalidate: 3600 },
+        next: { revalidate: 1800 },
       }),
       fetch(
-        `https://api.github.com/users/${PROFILE.githubUsername}/repos?sort=updated&per_page=12`,
+        `https://api.github.com/users/${PROFILE.githubUsername}/repos?sort=updated&per_page=100`,
         {
           headers,
-          next: { revalidate: 3600 },
+          next: { revalidate: 1800 },
         }
       ),
     ]);
@@ -99,10 +120,12 @@ export async function GET() {
       updated_at: string;
       topics?: string[];
       fork?: boolean;
+      homepage?: string | null;
     }>;
 
+    // Filter to only approved repos from git that match the 8 requested projects
     const mapped: GitHubRepoItem[] = reposData
-      .filter((repo) => !repo.fork)
+      .filter((repo) => ALLOWED_PROJECT_NAMES.has(repo.name.toLowerCase()))
       .map((repo) => ({
         name: repo.name,
         description: repo.description,
@@ -112,9 +135,18 @@ export async function GET() {
         forks_count: repo.forks_count,
         updated_at: repo.updated_at,
         topics: repo.topics ?? [],
-        featured: FEATURED_SET.has(repo.name.toLowerCase()),
-      }))
-      .sort((a, b) => Number(b.featured) - Number(a.featured));
+        featured: true,
+        homepage: repo.homepage ?? null,
+      }));
+
+    // If some of the 8 repos are not public on GitHub yet, merge with the fallback list
+    const fallback = buildFallbackPayload();
+    const existingNames = new Set(mapped.map((r) => r.name.toLowerCase()));
+    for (const fbRepo of fallback.repos) {
+      if (!existingNames.has(fbRepo.name.toLowerCase())) {
+        mapped.push(fbRepo);
+      }
+    }
 
     const payload: GitHubApiPayload = {
       isLive: true,
@@ -122,9 +154,9 @@ export async function GET() {
       profileUrl: userData.html_url || PROFILE.github,
       name: userData.name || PROFILE.name,
       bio: userData.bio ?? PROFILE.philosophy,
-      publicRepos: typeof userData.public_repos === "number" ? userData.public_repos : mapped.length,
+      publicRepos: mapped.length,
       followers: typeof userData.followers === "number" ? userData.followers : null,
-      repos: mapped.length > 0 ? mapped : buildFallbackPayload().repos,
+      repos: mapped,
       fetchedAt: new Date().toISOString(),
     };
 
@@ -133,4 +165,3 @@ export async function GET() {
     return NextResponse.json(buildFallbackPayload(), { status: 200 });
   }
 }
-

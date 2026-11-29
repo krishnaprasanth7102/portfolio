@@ -4,11 +4,10 @@ import Image from "next/image";
 import { PROFILE } from "@/data/portfolio";
 
 const ROTATING_TITLES = [
-  "Creative Technologist",
-  "Technical Artist",
-  "3D Artist & Environment Artist",
+  "Unity & AR Developer",
+  "3D & Technical Artist",
   "Game Developer",
-  "Project Coordinator",
+  "Interactive Experience Creator",
 ];
 
 export default function HeroSection() {
@@ -79,9 +78,10 @@ export default function HeroSection() {
                 View Projects
               </a>
               <a
-                href="/pdfs/Krishna-Prasanth-S-Resume.pdf"
+                href="/pdfs/krishna_prasanth_s.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                download="krishna_prasanth_s.pdf"
                 className="px-6 py-3 border border-white/15 hover:border-[#cc0000] text-white hover:text-[#cc0000] font-semibold rounded transition-colors duration-200 text-sm"
               >
                 Download CV
