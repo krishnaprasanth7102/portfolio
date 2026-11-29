@@ -40,12 +40,16 @@ export default function AboutSection() {
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-4 mt-10">
               <a
-                href="/pdfs/Krishna-Prasanth-S-Resume.pdf"
+                href="/pdfs/krishna_prasanth_s.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 bg-[#cc0000] hover:bg-[#e53e3e] text-white text-sm font-semibold rounded transition-colors duration-200"
+                download="krishna_prasanth_s.pdf"
+                className="px-5 py-2.5 bg-[#cc0000] hover:bg-[#e53e3e] text-white text-sm font-semibold rounded transition-colors duration-200 inline-flex items-center gap-2"
               >
-                Download Resume
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Download Resume</span>
               </a>
               <a
                 href={PROFILE.linkedin}
@@ -84,16 +88,15 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Identities */}
-            <div className="mb-6">
-              <div className="text-xs font-semibold uppercase tracking-widest text-[#a3a3a3] mb-3">I work as</div>
-              <div className="space-y-2">
-                {PROFILE.identities.map((id) => (
-                  <div key={id} className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#cc0000]" />
-                    <span className="text-sm text-white">{id}</span>
-                  </div>
-                ))}
+            {/* Quick Focus Stats */}
+            <div className="mb-6 grid grid-cols-2 gap-3">
+              <div className="p-3 bg-[#161616] rounded-xl border border-white/5">
+                <div className="text-[10px] uppercase font-semibold text-[#a3a3a3] tracking-wider">Primary Focus</div>
+                <div className="text-sm font-bold text-white mt-0.5">Unity 6 & Game Dev</div>
+              </div>
+              <div className="p-3 bg-[#161616] rounded-xl border border-white/5">
+                <div className="text-[10px] uppercase font-semibold text-[#a3a3a3] tracking-wider">Core Disciplines</div>
+                <div className="text-sm font-bold text-white mt-0.5">AR & 3D Artwork</div>
               </div>
             </div>
 
