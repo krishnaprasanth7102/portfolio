@@ -561,8 +561,8 @@ export const PROJECTS: ProjectItem[] = [
     details:
       "Engineered in Unity 6 featuring custom stealth mechanics, enemy vision cone meshes, trigger volumes, UI fader canvas transitions, and modular gothic environment level architecture.",
     technologies: ["Unity 6", "C#", "Stealth AI", "Vision Cone FOV", "Post-Processing", "Spatial Audio"],
-    repoName: "3DStealthGame",
-    githubUrl: "https://github.com/krishnaprasanth7102/3DStealthGame",
+    repoName: "Haunted-House",
+    githubUrl: "https://github.com/krishnaprasanth7102/Haunted-House.git",
     highlights: [
       "Dynamic field-of-view (FOV) alert cones & sentry line-of-sight detection",
       "Full mansion level design with trigger zones, colliders & escape conditions",
@@ -581,8 +581,8 @@ export const PROJECTS: ProjectItem[] = [
     details:
       "Custom C# PlayerController handling real-time movement vectors, speed tuning, and turn acceleration against a modular obstacle course and panoramic mountain skybox.",
     technologies: ["Unity 6", "C#", "Rigidbody Physics", "New Input System", "Obstacle Course"],
-    repoName: "Prototype-1",
-    githubUrl: "https://github.com/krishnaprasanth7102/Prototype-1",
+    repoName: "Car-scean",
+    githubUrl: "https://github.com/krishnaprasanth7102/Car-scean.git",
     highlights: [
       "Rigidbody-based vehicle physics with mass, friction, and torque control",
       "Configurable player controller script tuning speed (12.98) and turn rates",

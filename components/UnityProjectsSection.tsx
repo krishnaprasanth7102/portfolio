@@ -44,7 +44,7 @@ const HAUNTED_HOUSE_IMAGES: ScreenshotItem[] = [
     src: "/projects/haunted-house-editor-2.jpg",
     title: "Unity 6 Asset Pipeline & Architecture",
     caption:
-      "Project structure for _3DStealthGame showing Art, Animation, Audio, Materials, Models, PostProcessing, Shaders, and Textures.",
+      "Project structure for Haunted-House showing Art, Animation, Audio, Materials, Models, PostProcessing, Shaders, and Textures.",
     tag: "Asset Pipeline",
   },
 ];
@@ -238,7 +238,7 @@ export default function UnityProjectsSection() {
               {/* Action Buttons */}
               <div className="pt-4 border-t border-white/5 flex flex-wrap items-center gap-3">
                 <a
-                  href={`https://github.com/${PROFILE.githubUsername}/3DStealthGame`}
+                  href="https://github.com/krishnaprasanth7102/Haunted-House.git"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#cc0000] hover:bg-[#e53e3e] text-white text-xs font-semibold rounded-xl transition-all duration-200 shadow-[0_0_15px_rgba(204,0,0,0.3)]"
@@ -452,7 +452,7 @@ export default function UnityProjectsSection() {
             {/* Footer Action */}
             <div className="p-6 sm:p-8 pt-0 border-t border-white/5 mt-auto">
               <a
-                href={`https://github.com/${PROFILE.githubUsername}/Prototype-1`}
+                href="https://github.com/krishnaprasanth7102/Car-scean.git"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#161616] hover:bg-[#cc0000] text-white text-xs font-semibold rounded-xl border border-white/10 hover:border-[#cc0000] transition-all duration-200"
