@@ -28,7 +28,7 @@ export default function Navbar() {
         scrolled ? "bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/5 shadow-lg" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <a
           href="#hero"
@@ -78,7 +78,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#0a0a0a] border-t border-white/5 px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-[#0a0a0a] border-t border-white/5 px-4 sm:px-6 py-4 flex flex-col gap-4">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}

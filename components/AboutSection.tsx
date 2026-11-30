@@ -4,12 +4,12 @@ import { PROFILE } from "@/data/portfolio";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 bg-[#0a0a0a] border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="about" className="py-16 sm:py-24 bg-[#0a0a0a] border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Heading */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <span className="text-xs font-semibold tracking-widest uppercase text-[#cc0000]">01 / About</span>
-          <h2 className="text-4xl font-bold mt-2">Hey, I&apos;m Krishna!</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold mt-2">Hey, I&apos;m Krishna!</h2>
           <div className="section-divider mt-4" />
         </div>
 
@@ -71,7 +71,7 @@ export default function AboutSection() {
           </div>
 
           {/* Profile card */}
-          <div className="bg-[#111111] border border-white/8 rounded-2xl p-8">
+          <div className="bg-[#111111] border border-white/8 rounded-2xl p-5 sm:p-8">
             <div className="flex items-center gap-5 mb-8 pb-8 border-b border-white/5">
               <div className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-[#cc0000]/30 flex-shrink-0">
                 <Image

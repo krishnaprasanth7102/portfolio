@@ -26,17 +26,17 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#111111] border-t border-white/5 relative">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="contact" className="py-16 sm:py-24 bg-[#111111] border-t border-white/5 relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Heading */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#cc0000]/10 border border-[#cc0000]/20 mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-[#cc0000] animate-pulse" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#cc0000]">
               07 / Contact
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
             Get In Touch
           </h2>
           <div className="section-divider mt-4" />
@@ -164,7 +164,7 @@ export default function ContactSection() {
         </div>
 
         {/* Location & Direct CTA Banner */}
-        <div className="p-8 sm:p-10 bg-[#0a0a0a] border border-white/8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="p-5 sm:p-8 lg:p-10 bg-[#0a0a0a] border border-white/8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl flex-shrink-0">
               📍

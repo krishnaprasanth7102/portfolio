@@ -42,8 +42,8 @@ export default function HeroSection() {
       {/* Red accent glow */}
       <div className="absolute top-1/2 right-0 w-96 h-96 -translate-y-1/2 bg-[#cc0000]/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 py-32 w-full">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 sm:py-32 w-full">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: text */}
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#cc0000]/30 bg-[#cc0000]/10 text-[#cc0000] text-xs font-semibold tracking-wider uppercase mb-6">
@@ -51,7 +51,7 @@ export default function HeroSection() {
               Available for opportunities
             </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none mb-4">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-none mb-4">
               Krishna
               <br />
               <span className="text-[#cc0000]">Prasanth S</span>
@@ -95,7 +95,7 @@ export default function HeroSection() {
             </div>
 
             {/* Stats row */}
-            <div className="flex gap-8 mt-12 pt-8 border-t border-white/5">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:flex sm:gap-8 mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-white/5">
               <div>
                 <div className="text-2xl font-bold text-white">29+</div>
                 <div className="text-xs text-[#a3a3a3] mt-0.5">3D Artworks</div>
@@ -119,9 +119,9 @@ export default function HeroSection() {
           <div className="flex justify-center lg:justify-end">
             <div className="relative">
               {/* Decorative frame */}
-              <div className="absolute -inset-4 border border-[#cc0000]/20 rounded-2xl" />
-              <div className="absolute -inset-8 border border-white/5 rounded-3xl" />
-              <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-2xl overflow-hidden border border-white/10">
+              <div className="absolute -inset-2 sm:-inset-4 border border-[#cc0000]/20 rounded-2xl" />
+              <div className="absolute -inset-4 sm:-inset-8 border border-white/5 rounded-3xl" />
+              <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-2xl overflow-hidden border border-white/10">
                 <Image
                   src={PROFILE.avatarPhoto}
                   alt={PROFILE.name}
@@ -131,7 +131,7 @@ export default function HeroSection() {
                 />
               </div>
               {/* Badge */}
-              <div className="absolute -bottom-4 -left-4 bg-[#161616] border border-white/10 rounded-xl px-4 py-3 shadow-xl">
+              <div className="absolute -bottom-4 -left-2 sm:-left-4 bg-[#161616] border border-white/10 rounded-xl px-4 py-3 shadow-xl">
                 <div className="text-xs text-[#a3a3a3]">Based in</div>
                 <div className="text-sm font-semibold text-white">Kerala, India</div>
               </div>

@@ -22,12 +22,12 @@ export default function GallerySection() {
       : ARTWORKS.filter((a) => a.category === activeCategory);
 
   return (
-    <section id="gallery" className="py-24 bg-[#111111] border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="gallery" className="py-16 sm:py-24 bg-[#111111] border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Heading */}
         <div className="text-center mb-12">
           <span className="text-xs font-semibold tracking-widest uppercase text-[#cc0000]">03 / 3D Art Gallery</span>
-          <h2 className="text-4xl font-bold mt-2">3D Art &amp; Renders</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold mt-2">3D Art &amp; Renders</h2>
           <div className="section-divider mt-4" />
           <p className="text-[#a3a3a3] text-sm max-w-xl mx-auto mt-4">
             Original artworks created in Blender — environments, lighting studies, props, and experimental shaders.
@@ -35,7 +35,7 @@ export default function GallerySection() {
         </div>
 
         {/* Filter tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
+        <div className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}

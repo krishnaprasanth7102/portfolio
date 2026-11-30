@@ -3,21 +3,21 @@ import { EXPERIENCES, LEADERSHIP_ROLES, CREDENTIAL_DOCS } from "@/data/portfolio
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-24 bg-[#0a0a0a] border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="experience" className="py-16 sm:py-24 bg-[#0a0a0a] border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Heading */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <span className="text-xs font-semibold tracking-widest uppercase text-[#cc0000]">06 / Experience</span>
-          <h2 className="text-4xl font-bold mt-2">Experience & Leadership</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold mt-2">Experience & Leadership</h2>
           <div className="section-divider mt-4" />
           <p className="text-[#a3a3a3] text-sm max-w-xl mx-auto mt-4">
             Beyond creating — organizing, connecting & building.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
           {/* Work Experience timeline */}
-          <div>
+          <div className="min-w-0">
             <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-8 flex items-center gap-3">
               <span className="w-1 h-5 rounded-full bg-[#cc0000]" />
               Work & Internships
@@ -28,15 +28,15 @@ export default function ExperienceSection() {
 
               <div className="space-y-8">
                 {EXPERIENCES.map((exp) => (
-                  <div key={exp.id} className="relative pl-10">
+                  <div key={exp.id} className="relative pl-8 sm:pl-10">
                     {/* Dot */}
                     <div className="absolute left-0 top-1 w-6 h-6 rounded-full border border-[#cc0000]/40 bg-[#111111] flex items-center justify-center">
                       <span className="w-2 h-2 rounded-full bg-[#cc0000]" />
                     </div>
 
-                    <div className="bg-[#111111] border border-white/5 rounded-xl p-5 hover:border-[#cc0000]/20 transition-colors duration-300">
+                    <div className="bg-[#111111] border border-white/5 rounded-xl p-4 sm:p-5 hover:border-[#cc0000]/20 transition-colors duration-300">
                       <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                        <div>
+                        <div className="min-w-0">
                           <div className="font-semibold text-white text-sm">{exp.role}</div>
                           <div className="text-[#cc0000] text-xs font-medium">{exp.organization}</div>
                         </div>
@@ -79,7 +79,7 @@ export default function ExperienceSection() {
           </div>
 
           {/* Leadership roles */}
-          <div>
+          <div className="min-w-0">
             <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-8 flex items-center gap-3">
               <span className="w-1 h-5 rounded-full bg-[#cc0000]" />
               Community & Leadership

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { PROFILE } from "@/data/portfolio";
 
 interface ScreenshotItem {
   src: string;
@@ -70,20 +69,20 @@ export default function UnityProjectsSection() {
   };
 
   return (
-    <section id="unity-projects" className="py-24 bg-[#0a0a0a] border-t border-white/5 relative">
+    <section id="unity-projects" className="py-16 sm:py-24 bg-[#0a0a0a] border-t border-white/5 relative overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#cc0000]/5 blur-[120px] pointer-events-none rounded-full" />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Heading */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#cc0000]/10 border border-[#cc0000]/25 mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-[#cc0000] animate-pulse" />
             <span className="text-xs font-semibold tracking-widest uppercase text-[#cc0000]">
               02 / Unity & Game Development
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
             Featured Unity 3D & AR Projects
           </h2>
           <div className="section-divider mt-4" />
