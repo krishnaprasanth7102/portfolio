@@ -6,7 +6,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#0a0a0a] border-t border-white/5 py-10">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Logo / name */}
           <div className="flex items-center gap-3">

@@ -170,8 +170,8 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="py-24 bg-[#0a0a0a] border-t border-white/5 relative">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="projects" className="py-16 sm:py-24 bg-[#0a0a0a] border-t border-white/5 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Heading */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#cc0000]/10 border border-[#cc0000]/20 mb-3">
@@ -180,7 +180,7 @@ export default function ProjectsSection() {
               04 / Featured Projects & Repos
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-1">
             Featured Projects & GitHub Repos
           </h2>
           <div className="section-divider mt-4" />
@@ -237,9 +237,9 @@ export default function ProjectsSection() {
         </div>
 
         {/* Filters & Search Toolbar */}
-        <div className="mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-[#111111]/80 backdrop-blur-sm p-3.5 rounded-2xl border border-white/8">
+        <div className="mb-8 sm:mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 bg-[#111111]/80 backdrop-blur-sm p-3 rounded-2xl border border-white/8">
           {/* Domain Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <div className="flex min-w-0 max-w-full items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button
               onClick={() => handleFilterChange("all")}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
@@ -286,7 +286,7 @@ export default function ProjectsSection() {
           </div>
 
           {/* Search Box */}
-          <div className="relative min-w-[240px]">
+          <div className="relative w-full min-w-0 md:w-60 md:min-w-[240px] md:flex-none">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#a3a3a3]">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
